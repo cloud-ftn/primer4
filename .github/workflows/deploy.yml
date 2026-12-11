@@ -1,4 +1,4 @@
-name: Deployment (Container)
+name: Deployment
 on:
   push:
     branches:
@@ -8,7 +8,7 @@ on:
     
 env:
   CACHE_KEY: node-deps
-  MONGODB_DB_NAME: db
+  MONGODB_DB_NAME: db 
 jobs:
   test:
     environment: testing
@@ -23,6 +23,10 @@ jobs:
     steps:
       - name: Get Code
         uses: actions/checkout@v3
+      - name: Install NodeJS
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
       - name: Cache dependencies
         uses: actions/cache@v3
         with:
